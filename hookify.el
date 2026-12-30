@@ -1,4 +1,4 @@
-;;; hookify.el --- Interactive commands to create temporary hooks
+;;; hookify.el --- Interactive commands to create temporary hooks  -*- lexical-binding: t; -*-
 
 ;; Author: Philippe Vaucher <philippe.vaucher@gmail.com>
 ;; URL: https://github.com/Silex/hookify
@@ -45,8 +45,7 @@ If GLOBAL is true, make a global hook, otherwise a local one.
 If REMOVE is true, removes the form from the hook, otherwise append it."
   (interactive
    (list (intern (completing-read "Hook: " obarray 'hookify-is-hook-p t))
-         (let ((minibuffer-completing-symbol t))
-           (read-from-minibuffer "Form: " nil read-expression-map t 'read-expression-history))
+         (read-from-minibuffer "Form: " nil read-expression-map t 'read-expression-history)
          (equal (read-char-exclusive "Global hook (default: no) ? (y/n) ") ?y)
          current-prefix-arg))
   (if remove
